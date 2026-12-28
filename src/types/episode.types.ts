@@ -3,6 +3,7 @@ export interface Episode {
   name: string;
   img: string;
   episode: string;
+  characters?: string[];
 }
 
 export interface EpisodesResponse {

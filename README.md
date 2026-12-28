@@ -1,50 +1,50 @@
-
 # Attack on Titan Site
 ![attack on titan ](docs/aot.png)
 
-A learning project built with **Vanilla TypeScript + Vite** to explore frontend fundamentals: DOM manipulation, async data fetching, TypeScript typing, and CSS layout techniques — no frameworks involved.
+A personal frontend project built with **Vanilla TypeScript + Vite** to explore core web fundamentals: modular DOM architecture, cross-referenced data modeling, TypeScript typing, and responsive CSS with smooth micro-animations — no frameworks involved.
 
-Browse characters, titans, and episodes from the Attack on Titan anime, with a dark, gothic-inspired UI.
+Browse characters, the Nine Titans, and all 88 episodes from the Attack on Titan anime in a dark, atmospheric, spoiler-free archive.
 
 ## Features
 
-- **Characters** — flip cards showing key characters, with image, status, occupation, and residence
-- **Titans** — flip cards with height and abilities for each Titan
-- **Episodes** — IMDB-style episode list, grouped and filterable by season
-- **Custom UI** — dark theme, glowing card borders, flip-on-click cards, sticky navbar
-- **Client-side view switching** — no page reloads between sections
+- **Characters** — switch between Main Cast and All 201 characters, filter by regiment/faction, and search instantaneously without death spoilers
+- **The Nine Titans** — inspect height, allegiance, abilities, and clickable current & former inheritors
+- **Episodes** — all 88 episodes grouped across four seasons, with clickable detail modals showing featured Titans and appearing characters
+- **Connected Dossier Modals** — uncropped portrait sidebar with key stats, resolved clickable family relatives, Titan form links, first appearance links, and a `← Back` navigation history stack
+- **Polished UX & Micro-Animations** — sliding navbar active indicator, smooth view and modal transitions, subtle staggered card reveals, `/` quick-search shortcut, and full keyboard accessibility
 
 ## Tech Stack
 
 - [Vite](https://vitejs.dev/) — dev server & build tool
 - TypeScript (strict mode, no framework)
-- Plain HTML/CSS
-- [Attack on Titan API](https://www.attackontitanapi.com) — free, no API key required
+- Plain HTML & CSS (custom properties, responsive grid, reduced-motion support)
+- [Attack on Titan API dataset](https://github.com/ZachMcM/attack-on-titan-api) — community-maintained character, Titan, and episode data
 
 ## Project Structure
 
 ```
+public/
+└── data/                       # Static JSON datasets (characters, titans, episodes)
 src/
-├── main.ts                     # Entry point, view switching logic
+├── main.ts                     # Entry point, routing, filtering, and view rendering
 ├── types/                      # TypeScript interfaces per data model
-├── api/                        # Fetch functions per resource (characters, titans, episodes)
-├── components/                 # Card builders (DOM element factories)
-├── assets/                     # Custom images
-└── style.css                   # All styling, CSS variables for theming
+├── api/                        # Cached data loaders & cross-reference archive index
+├── components/                 # Card builders, dossier modal, and unified modal openers
+├── assets/                     # Custom portraits & assets
+└── style.css                   # Theme tokens, layout, responsive rules & animations
 ```
 
-
-##  Running the Project
+## Running the Project
 
 1. Clone the repository
 2. Install dependencies: `npm install`
 3. Run development server: `npm run dev`
 4. Open `http://localhost:5173` in your browser
 
-## Data Source
+## Data Source & Credits
 
-All character, titan, and episode data is fetched live from the free
-[Attack on Titan API](https://www.attackontitanapi.com), a community-maintained resource.
+- **Built by:** Omar ([@Justomar50](https://github.com/Justomar50))
+- **Dataset:** Sourced from the community-maintained [Attack on Titan API](https://github.com/ZachMcM/attack-on-titan-api) dataset (ZachMcM), with imagery referenced from the Attack on Titan Wiki (Fandom).
 
 ## Disclaimer
 
@@ -57,5 +57,6 @@ generated from this project.
 The source code in this repository is licensed under the MIT License (see [LICENSE](./LICENSE)).
 This license covers the code only — not the Attack on Titan characters, artwork, or story content.
 
+## Live Demo
 
-## Check out the website ( https://aot-site-33ha.vercel.app/ )
+Check out the website: https://aot-site-33ha.vercel.app/

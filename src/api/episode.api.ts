@@ -1,24 +1,22 @@
-import type { Episode, EpisodesResponse } from "../types/episode.types";
+import type { Episode } from "../types/episode.types";
 
-const BASE_URL = "https://api.attackontitanapi.com";
+const DATA_URL = `${import.meta.env.BASE_URL}data/episodes.json`;
 
-async function fetchEpisodesPage(page: number): Promise<Episode[]> {
-  try {
-    const res = await fetch(`${BASE_URL}/episodes?page=${page}`);
-    if (!res.ok) {
-      throw new Error(`failed ${page}: ${res.status}`);
-    }
-    const json: EpisodesResponse = await res.json();
-    return json.results;
-  } catch (error) {
-    console.error(` failed happend    ${page}:`, error);
-    return [];
-  }
-}
+let episodesCache: Episode[] | null = null;
 
 export async function fetchEpisodes(): Promise<Episode[]> {
-  const pagePromises = [1, 2, 3, 4, 5].map((page) => fetchEpisodesPage(page));
-  const allPages = await Promise.all(pagePromises);
-
-  return allPages.flat();
+  if (episodesCache) return episodesCache;
+  const res = await fetch(DATA_URL);
+  if (!res.ok) {
+    throw new Error(`Could not load episodes (${res.status}). Please try again.`);
+  }
+  const episodes: Episode[] = await res.json();
+  const seen = new Set<number>();
+  const unique = episodes.filter((ep) => {
+    if (seen.has(ep.id)) return false;
+    seen.add(ep.id);
+    return true;
+  });
+  episodesCache = unique;
+  return unique;
 }

@@ -1,28 +1,47 @@
 import type { Titan } from "../types/titan.types";
+import { attachImageFallbacks, escapeHtml, formatValue } from "./image";
+import { openTitanDetail } from "./modals";
 
+export function createTitansCard(titan: Titan): HTMLElement {
+  const element = document.createElement("article");
+  element.className = "archive-card";
+  element.tabIndex = 0;
+  element.setAttribute("role", "button");
+  element.setAttribute("aria-haspopup", "dialog");
+  element.setAttribute("aria-label", `${titan.name}. Open Titan details.`);
 
-export function createTitansCard(titan:Titan) {
-      const element = document.createElement("div");
-  element.className = "flip-card";
-const abilitiesText = titan.abilities.slice(0, 2).join(", ");
-    element.innerHTML = `
-     <div class="flip-card-inner">
-      <div class="flip-card-front">
-        <img src="${titan.img}" />
+  const height = formatValue(titan.height) || "Unknown";
+  const allegiance = formatValue(titan.allegiance) || "Nine Titans";
+
+  element.innerHTML = `
+    <div class="archive-card-media">
+      <img
+        src="${escapeHtml(titan.img)}"
+        alt="${escapeHtml(titan.name)}"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        data-fallback
+      />
+    </div>
+    <div class="archive-card-footer">
+      <div class="archive-card-info">
+        <h3 class="archive-card-name">${escapeHtml(titan.name)}</h3>
+        <span class="archive-card-sub">${escapeHtml(allegiance)}</span>
       </div>
-      <div class="flip-card-back">
-        <h3>${titan.name}</h3>
-        <p>Height: ${titan.height}</p>
-        <p>Abilities: ${abilitiesText}</p>
-      </div>
+      <span class="status-pill status-pill--gold">${escapeHtml(height)}</span>
     </div>
   `;
-element.addEventListener("click", () => {
-  element.classList.toggle("is-flipped");
-});
-  element.addEventListener("mouseleave", () => {
-  element.classList.remove("is-flipped");
-});
+  attachImageFallbacks(element);
+
+  element.addEventListener("click", () => {
+    void openTitanDetail(titan, { trigger: element });
+  });
+  element.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      void openTitanDetail(titan, { trigger: element });
+    }
+  });
+
   return element;
-    
 }
