@@ -59,4 +59,4 @@ This license covers the code only — not the Attack on Titan characters, artwor
 
 ## Live Demo
 
-Check out the website: https://aot-site-33ha.vercel.app/
+Check out the live site on GitHub Pages: https://justomar50.github.io/AOT-site/

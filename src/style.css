@@ -261,7 +261,7 @@ input:focus-visible,
   background-image:
     linear-gradient(90deg, rgba(10, 9, 10, 0.92) 0%, rgba(10, 9, 10, 0.72) 55%, rgba(10, 9, 10, 0.45) 100%),
     linear-gradient(180deg, rgba(10, 9, 10, 0.25) 0%, rgba(10, 9, 10, 0.98) 100%),
-    url("/hero-wall.jpg");
+    url("./assets/hero-wall.jpg");
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid var(--border);
